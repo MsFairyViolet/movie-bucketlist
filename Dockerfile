@@ -1,5 +1,5 @@
 # Stage 1: Build Next.js frontend
-FROM node:18 AS frontend-builder
+FROM node:26 AS frontend-builder
 WORKDIR /frontend
 COPY movie-bucketlist-frontend/package.json movie-bucketlist-frontend/package-lock.json ./
 RUN npm install
@@ -17,7 +17,7 @@ RUN ./gradlew build  # Adjust if using Maven: ./mvnw package
 FROM eclipse-temurin:17-jdk
 
 RUN apt-get update && apt-get install -y curl && \
-    curl -fsSL https://deb.nodesource.com/setup_18.x | bash - && \
+    curl -fsSL https://deb.nodesource.com/setup_26.x | bash - && \
     apt-get install -y nodejs && \
     apt-get clean && rm -rf /var/lib/apt/lists/*
 
