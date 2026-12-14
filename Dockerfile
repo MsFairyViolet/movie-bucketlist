@@ -8,6 +8,7 @@ RUN npm run build
 
 # Stage 2: Build Spring Boot backend
 FROM eclipse-temurin:17-jdk AS backend-builder
+ENV JAVA_TOOL_OPTIONS="-XX:-UseBASE64Intrinsics"
 WORKDIR /app
 COPY movie-bucketlist-backend ./
 COPY docs/movies.csv /docs/movies.csv
@@ -15,7 +16,7 @@ RUN ./gradlew build  # Adjust if using Maven: ./mvnw package
 
 # Stage 3: Final production container
 FROM eclipse-temurin:17-jdk
-
+ENV JAVA_TOOL_OPTIONS="-XX:-UseBASE64Intrinsics"
 RUN apt-get update && apt-get install -y curl && \
     curl -fsSL https://deb.nodesource.com/setup_26.x | bash - && \
     apt-get install -y nodejs && \
